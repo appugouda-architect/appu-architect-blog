@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import { X } from 'lucide-react';
-import { Author } from '@/lib/types';
+import { Author, AUTHOR } from '@/lib/types';
 import styles from './AuthorBio.module.css';
 
 interface AuthorBioProps {
-  author: Author;
+  author: string | Author;
 }
 
-export default function AuthorBio({ author }: AuthorBioProps) {
+export default function AuthorBio({ author: authorProp }: AuthorBioProps) {
+  const author = typeof authorProp === 'string' ? AUTHOR : authorProp;
+
   return (
     <div className={styles.bio}>
       <div className={styles.avatar}>

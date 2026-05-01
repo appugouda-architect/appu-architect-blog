@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Calendar, Clock } from 'lucide-react';
-import { BlogPost } from '@/lib/types';
+import { BlogPost } from 'contentlayer/generated';
 import { formatDate } from '@/lib/utils';
 import styles from './HeroSection.module.css';
 
@@ -47,9 +47,9 @@ export default function HeroSection({ featuredPost }: HeroSectionProps) {
               <div className={styles.featuredMeta}>
                 <div className={styles.featuredAuthor}>
                   <span className={styles.authorAvatar}>
-                    {featuredPost.author.name.charAt(0)}
+                    {featuredPost.author.charAt(0)}
                   </span>
-                  <span>{featuredPost.author.name}</span>
+                  <span>{featuredPost.author}</span>
                 </div>
                 <span className={styles.featuredDot} />
                 <span className={styles.featuredDate}>

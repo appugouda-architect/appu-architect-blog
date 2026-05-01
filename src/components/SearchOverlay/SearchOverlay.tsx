@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Fuse from 'fuse.js';
 import { Search, X } from 'lucide-react';
-import { BlogPost } from '@/lib/types';
+import { BlogPost } from 'contentlayer/generated';
 import styles from './SearchOverlay.module.css';
 
 interface SearchOverlayProps {

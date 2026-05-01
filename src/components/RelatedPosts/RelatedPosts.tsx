@@ -1,4 +1,4 @@
-import { BlogPost } from '@/lib/types';
+import { BlogPost } from 'contentlayer/generated';
 import ArticleCard from '@/components/ArticleCard';
 import styles from './RelatedPosts.module.css';
 

@@ -1,5 +1,5 @@
 import { FileText } from 'lucide-react';
-import { BlogPost } from '@/lib/types';
+import { BlogPost } from 'contentlayer/generated';
 import ArticleCard from '@/components/ArticleCard';
 import styles from './ArticleGrid.module.css';
 

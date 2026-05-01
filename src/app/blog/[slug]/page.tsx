@@ -7,7 +7,6 @@ import RelatedPosts from '@/components/RelatedPosts';
 import TableOfContents from '@/components/TableOfContents';
 import { getPostBySlug, getAllPosts } from '@/lib/posts';
 import { formatDate } from '@/lib/utils';
-import { marked } from 'marked';
 import styles from './page.module.css';
 
 interface PageProps {
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: PageProps) {
       description: post.excerpt,
       type: 'article',
       publishedTime: post.publishedAt,
-      authors: [post.author.name],
+      authors: [post.author],
       images: [post.coverImage],
     },
   };
@@ -56,7 +55,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     .filter(p => p.category === post.category && p.slug !== post.slug)
     .slice(0, 3);
 
-  const contentHtml = marked(post.content);
+  const contentHtml = post.body.html;
 
   return (
     <>
@@ -67,8 +66,8 @@ export default async function BlogPostPage({ params }: PageProps) {
           <h1 className={styles.title}>{post.title}</h1>
           <div className={styles.meta}>
             <div className={styles.author}>
-              <span className={styles.avatar}>{post.author.name.charAt(0)}</span>
-              <span className={styles.authorName}>{post.author.name}</span>
+              <span className={styles.avatar}>{post.author.charAt(0)}</span>
+              <span className={styles.authorName}>{post.author}</span>
             </div>
             <span className={styles.dot} />
             <span className={styles.date}>{formatDate(post.publishedAt)}</span>
@@ -84,11 +83,11 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className={styles.content}>
           <div 
             className={styles.body}
-            dangerouslySetInnerHTML={{ __html: contentHtml as string }}
+            dangerouslySetInnerHTML={{ __html: post.body.html }}
           />
           
           <aside className={styles.sidebar}>
-            <TableOfContents content={post.content} />
+            <TableOfContents content={post.body.raw} />
           </aside>
         </div>
         
