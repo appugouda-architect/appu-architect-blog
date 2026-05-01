@@ -10,6 +10,8 @@
     "contentlayer": "contentlayer dev"
   },
   "dependencies": {
+    "aws-cdk": "^2.1120.0",
+    "aws-cdk-lib": "^2.252.0",
     "bcryptjs": "^3.0.3",
     "contentlayer": "^0.3.4",
     "date-fns": "^4.1.0",
@@ -24,7 +26,8 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "rehype-pretty-code": "^0.14.3",
-    "shiki": "^4.0.2"
+    "shiki": "^4.0.2",
+    "sst": "^4.12.10"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

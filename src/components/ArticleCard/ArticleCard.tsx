@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Calendar, Clock } from 'lucide-react';
-import { BlogPost } from '@/lib/types';
+import { BlogPost } from 'contentlayer/generated';
 import { formatDate } from '@/lib/utils';
 import styles from './ArticleCard.module.css';
 
@@ -21,9 +21,9 @@ export default function ArticleCard({ post }: ArticleCardProps) {
         <div className={styles.cardMeta}>
           <div className={styles.cardAuthor}>
             <span className={styles.cardAvatar}>
-              {post.author.name.charAt(0)}
+              {post.author.charAt(0)}
             </span>
-            <span>{post.author.name}</span>
+            <span>{post.author}</span>
           </div>
           <span className={styles.cardDot} />
           <span className={styles.cardDate}>

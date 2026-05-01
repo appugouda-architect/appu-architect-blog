@@ -8,7 +8,7 @@ import SearchOverlay from '@/components/SearchOverlay';
 import ScrollToTop from '@/components/ScrollToTop';
 import '@/app/globals.css';
 
-import { BlogPost } from '@/lib/types';
+import { allBlogPosts, BlogPost } from 'contentlayer/generated';
 
 export default function ClientLayout({
   children,
@@ -17,22 +17,7 @@ export default function ClientLayout({
 }) {
   const [theme, setTheme] = useState('light');
   const [searchOpen, setSearchOpen] = useState(false);
-  const [posts, setPosts] = useState<BlogPost[]>([]);
   const pathname = usePathname();
-
-  useEffect(() => {
-    fetch('/api/posts')
-      .then(res => res.json())
-      .then(data => setPosts(data))
-      .catch(console.error);
-  }, []);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    setTheme(savedTheme);
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  }, []);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') || 
@@ -64,7 +49,7 @@ export default function ClientLayout({
       <SearchOverlay 
         isOpen={searchOpen} 
         onClose={() => setSearchOpen(false)}
-        posts={posts}
+        posts={allBlogPosts}
       />
       <ScrollToTop />
     </>
